@@ -103,13 +103,20 @@
 </div>
 
 <script>
-const LOCS = ["015 - Camelódromo","068 - Pista de Skate","070 - Defesa Civil","078 - Av. José Vieira"];
+const LOCS = ["Camelódromo Da Beira Rio","Joinville 068 Pista de Skate Saguaçú","Museu Sambaqui","078 Av. José Vieira"];
+// rotulo curto para o eixo das barras (nomes completos ficam na legenda/tabela)
+const SHORT = {
+  "Camelódromo Da Beira Rio":"Camelódromo",
+  "Joinville 068 Pista de Skate Saguaçú":"068 Pista de Skate",
+  "Museu Sambaqui":"Museu Sambaqui",
+  "078 Av. José Vieira":"078 Av. José Vieira"
+};
 const SLOTS = ["17:00","17:30","18:00","18:30"];
 const DATA = {
-  "015 - Camelódromo":   [102,87,83,37],
-  "068 - Pista de Skate":[61,38,60,31],
-  "070 - Defesa Civil":  [97,60,70,36],
-  "078 - Av. José Vieira":[40,24,33,16]
+  "Camelódromo Da Beira Rio":            [102,87,83,37],
+  "Joinville 068 Pista de Skate Saguaçú":[61,38,60,31],
+  "Museu Sambaqui":                      [97,60,70,36],
+  "078 Av. José Vieira":                 [40,24,33,16]
 };
 const COLORVAR = ["--s1","--s2","--s3","--s4"];
 const rowTotal = l => DATA[l].reduce((a,b)=>a+b,0);
@@ -160,8 +167,7 @@ function renderBar(){
     bars+=`<rect class="bar" data-i="${i}" x="${x}" y="${yy}" width="${bw}" height="${h}" rx="4"
            fill="var(${COLORVAR[i]})"/>`+
           `<text x="${cx}" y="${yy-8}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${vals[i]}</text>`+
-          `<text x="${cx}" y="${mT+ih+20}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">${l.split(" - ")[0]}</text>`+
-          `<text x="${cx}" y="${mT+ih+36}" text-anchor="middle" font-size="10" fill="var(--muted)">${l.split(" - ")[1]}</text>`;
+          `<text x="${cx}" y="${mT+ih+22}" text-anchor="middle" font-size="9.5" fill="var(--ink2)">${SHORT[l]}</text>`;
   });
   const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Total de bicicletas por ponto">
     ${ticks}<line x1="${mL}" y1="${mT+ih}" x2="${W-mR}" y2="${mT+ih}" stroke="var(--axis)" stroke-width="1.5"/>${bars}</svg>`;
@@ -177,7 +183,7 @@ function renderBar(){
 
 // ---------- Line chart: fluxo por horário ----------
 function renderLine(){
-  const W=560,H=320,mL=44,mR=54,mT=16,mB=40;
+  const W=560,H=320,mL=44,mR=18,mT=16,mB=40;
   const iw=W-mL-mR, ih=H-mT-mB;
   const allmax=Math.max(...LOCS.flatMap(l=>DATA[l]));
   const nice=Math.ceil(allmax/25)*25;
@@ -188,7 +194,6 @@ function renderLine(){
            `<text x="${mL-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--muted)">${t}</text>`;}
   let xlab=''; SLOTS.forEach((s,j)=> xlab+=`<text x="${x(j)}" y="${mT+ih+22}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">${s}</text>`);
   let lines='',dots='';
-  const ends=[];
   LOCS.forEach((l,i)=>{
     const c=`var(${COLORVAR[i]})`;
     const pts=DATA[l].map((v,j)=>[x(j),y(v)]);
@@ -196,16 +201,10 @@ function renderLine(){
             points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
     pts.forEach((p,j)=> dots+=`<circle class="dot" data-i="${i}" data-j="${j}" cx="${p[0]}" cy="${p[1]}" r="4"
             fill="${c}" stroke="var(--surface)" stroke-width="2"/>`);
-    ends.push({y:pts[pts.length-1][1], x:pts[pts.length-1][0], c, lab:l.split(" - ")[0]});
   });
-  // dodge vertical para os rotulos de fim de linha nao se sobreporem
-  ends.sort((a,b)=>a.y-b.y);
-  const GAP=13;
-  for(let k=1;k<ends.length;k++) if(ends[k].y-ends[k-1].y<GAP) ends[k].y=ends[k-1].y+GAP;
-  let endlab=ends.map(e=>`<text x="${e.x+8}" y="${e.y+4}" font-size="11" font-weight="700" fill="${e.c}">${e.lab}</text>`).join('');
   const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fluxo de bicicletas por horário">
     ${ticks}<line x1="${mL}" y1="${mT+ih}" x2="${W-mR}" y2="${mT+ih}" stroke="var(--axis)" stroke-width="1.5"/>
-    ${xlab}${lines}${dots}${endlab}</svg>`;
+    ${xlab}${lines}${dots}</svg>`;
   const card=document.getElementById('lineChart'); card.innerHTML=svg;
   const tip=mkTip(card.parentElement);
   card.querySelectorAll('.dot').forEach(d=>{
