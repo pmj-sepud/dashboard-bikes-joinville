@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contagem de Bicicletas — Ciga Joinville</title>
+<title>Contagem de Bicicletas</title>
 <style>
   :root{
     --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
@@ -70,7 +70,7 @@
     <div class="brand">
       <img class="logo" src="logo-prefeitura.png" alt="Prefeitura de Joinville — Pesquisa e Planejamento Urbano">
       <div>
-        <h1>🚲 Contagem de Bicicletas — Ciga Joinville</h1>
+        <h1>🚲 Contagem de Bicicletas</h1>
         <div class="sub" id="subtitle">4 pontos monitorados · janela 17:00–19:00</div>
       </div>
     </div>
@@ -122,14 +122,11 @@ const nf = n => n.toLocaleString('pt-BR');
 function renderKPIs(){
   const cols = SLOTS.map((_,j)=>colTotal(j));
   const peakIdx = cols.indexOf(Math.max(...cols));
-  const lead = LOCS.reduce((a,b)=> rowTotal(b)>rowTotal(a)?b:a);
   const kpis = [
     ["Total de bikes", nf(GRAND), ""],
     ["Pontos", "4", ""],
     ["Vídeos", "16", ""],
-    ["Horário de pico", SLOTS[peakIdx], `<small>${nf(cols[peakIdx])} bikes</small>`],
-    ["Ponto líder", lead.split(" - ")[0], `<small>${nf(rowTotal(lead))} bikes</small>`],
-    ["Média / vídeo", (GRAND/16).toLocaleString('pt-BR',{maximumFractionDigits:1}), ""]
+    ["Horário de pico", SLOTS[peakIdx], `<small>${nf(cols[peakIdx])} bikes</small>`]
   ];
   document.getElementById('kpis').innerHTML = kpis.map(k=>
     `<div class="kpi"><div class="label">${k[0]}</div><div class="val">${k[1]} ${k[2]}</div></div>`).join('');
