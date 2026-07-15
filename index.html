@@ -103,20 +103,20 @@
 </div>
 
 <script>
-const LOCS = ["Camelódromo Da Beira Rio","Joinville 068 Pista de Skate Saguaçú","Museu Sambaqui","078 Av. José Vieira"];
+const LOCS = ["Camelódromo Da Beira Rio","Pista de Skate Saguaçú","Museu Sambaqui","Av. José Vieira"];
 // rotulo curto para o eixo das barras (nomes completos ficam na legenda/tabela)
 const SHORT = {
   "Camelódromo Da Beira Rio":"Camelódromo",
-  "Joinville 068 Pista de Skate Saguaçú":"068 Pista de Skate",
+  "Pista de Skate Saguaçú":"Pista de Skate",
   "Museu Sambaqui":"Museu Sambaqui",
-  "078 Av. José Vieira":"078 Av. José Vieira"
+  "Av. José Vieira":"Av. José Vieira"
 };
 const SLOTS = ["17:00","17:30","18:00","18:30"];
 const DATA = {
-  "Camelódromo Da Beira Rio":            [102,87,83,37],
-  "Joinville 068 Pista de Skate Saguaçú":[61,38,60,31],
-  "Museu Sambaqui":                      [97,60,70,36],
-  "078 Av. José Vieira":                 [40,24,33,16]
+  "Camelódromo Da Beira Rio":  [102,87,83,37],
+  "Pista de Skate Saguaçú":    [61,38,60,31],
+  "Museu Sambaqui":            [97,60,70,36],
+  "Av. José Vieira":       [40,24,33,16]
 };
 const COLORVAR = ["--s1","--s2","--s3","--s4"];
 const rowTotal = l => DATA[l].reduce((a,b)=>a+b,0);
